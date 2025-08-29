@@ -1,0 +1,471 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>COZA STORE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    /* ====== Base ====== */
+    :root{
+      --brand:#e74c3c;
+      --text:#333;
+      --muted:#777;
+      --border:#eee;
+      --bg:#f8f8f8;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:#fff;
+    }
+    img{max-width:100%;display:block}
+
+    /* ====== Navbar ====== */
+    .navbar{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:18px 56px;border-bottom:1px solid var(--border);background:#fff;
+      position:sticky;top:0;z-index:10;
+    }
+    .logo{font-weight:700;font-size:22px}
+    .logo span{color:var(--brand)}
+    .nav-links{list-style:none;display:flex;gap:22px;margin:0;padding:0}
+    .nav-links a{color:var(--text);text-decoration:none;font-weight:500}
+    .nav-links a.active{color:var(--brand)}
+    .hot{background:red;color:#fff;border-radius:4px;padding:2px 6px;font-size:10px;margin-left:6px}
+    .icons i{margin-left:16px;cursor:pointer;position:relative}
+    .count{
+      position:absolute;top:-8px;right:-10px;background:red;color:#fff;
+      border-radius:999px;padding:2px 6px;font-size:10px
+    }
+
+    /* ====== Hero ====== */
+    .hero{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:40px;padding:64px 56px;background:var(--bg)
+    }
+    .hero .content{max-width:560px}
+    .subtitle{color:var(--muted);letter-spacing:.5px}
+    .title{font-size:48px;margin:10px 0 18px}
+    .btn{background:#000;color:#fff;border:none;padding:12px 20px;cursor:pointer}
+    .hero .image img{max-width:420px}
+
+    /* ====== Category ====== */
+    .category{
+      display:flex;justify-content:center;gap:20px;flex-wrap:wrap;padding:60px 56px
+    }
+    .card{position:relative;overflow:hidden;border-radius:10px}
+    .card img{width:300px;height:auto}
+    .overlay{
+      position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);
+      color:#fff;text-align:center;padding:12px
+    }
+
+    /* ====== Products ====== */
+    .products{padding:60px 56px}
+    .section-title{text-align:left;font-size:28px;margin:0 0 16px}
+    .product-bar{
+      display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:26px
+    }
+    .tabs{display:flex;gap:18px}
+    .tabs a{color:var(--text);text-decoration:none;font-weight:500}
+    .tabs a.active{border-bottom:2px solid var(--brand)}
+    .filter-search{margin-left:auto;display:flex;gap:10px}
+    .filter-search button{
+      border:1px solid #ccc;background:#fff;padding:8px 14px;cursor:pointer;border-radius:6px
+    }
+
+    .product-grid{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:30px
+    }
+    .product-card{
+      border:1px solid var(--border);padding:14px;border-radius:10px;transition:.25s;background:#fff;
+    }
+    .product-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08)}
+    .product-card h3{font-size:16px;margin:10px 0 6px;font-weight:600}
+    .price{color:var(--brand);font-weight:700}
+
+    /* wishlist icon */
+    .wish{
+      position:absolute;right:12px;bottom:12px;background:#fff;border:1px solid #ddd;
+      width:34px;height:34px;border-radius:999px;display:grid;place-items:center
+    }
+    .thumb{position:relative;border-radius:8px;overflow:hidden}
+
+    /* ====== Responsive ====== */
+    @media (max-width:1100px){
+      .product-grid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width:800px){
+      .hero{flex-direction:column;text-align:center}
+      .hero .content{max-width:none}
+      .product-grid{grid-template-columns:repeat(2,1fr)}
+      .navbar{padding:16px 22px}
+      .products,.category,.hero{padding-left:22px;padding-right:22px}
+      .filter-search{margin-left:0}
+    }
+    @media (max-width:520px){
+      .product-grid{grid-template-columns:1fr}
+    }
+
+
+    .footer {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  padding: 50px 20px 30px;
+  font-family: 'Arial', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-section {
+  flex: 1 1 220px;
+  margin-bottom: 30px;
+}
+
+.footer-section h4 {
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-section ul li a:hover {
+  color: #fff;
+}
+
+.footer-section p {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.social-icons a {
+  color: #ccc;
+  margin-right: 15px;
+  font-size: 18px;
+  transition: color 0.3s;
+}
+
+.social-icons a:hover {
+  color: #fff;
+}
+
+.newsletter input[type="email"] {
+  padding: 10px;
+  border: none;
+  margin-top: 10px;
+  width: 100%;
+  max-width: 250px;
+  margin-bottom: 10px;
+}
+
+.newsletter button {
+  background-color: #6e7dfb;
+  color: white;
+  padding: 10px 30px;
+  border: none;
+  cursor: pointer;
+  border-radius: 25px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.newsletter button:hover {
+  background-color: #5563d1;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+.footer-bottom a {
+  color: #6e7dfb;
+  text-decoration: none;
+}
+
+.payment-icons img {
+  max-width: 200px;
+  margin-bottom: 10px;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo"> Y < R <span>STORE</span></div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">Features <span class="hot">HOT</span></a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="icons">
+      <i class="fas fa-search"></i>
+      <i class="fas fa-shopping-cart"><span class="count">2</span></i>
+      <i class="far fa-heart"><span class="count">0</span></i>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="content">
+      <p class="subtitle">Men New-Season</p>
+      <h1 class="title">JACKETS & COATS</h1>
+      <button class="btn">SHOP NOW</button>
+    </div>
+    <div class="image">
+      <img src="download (1).jpg " alt="Jacket Model">
+    </div>
+  </section>
+
+  <!-- Category -->
+  <section class="category">
+    <div class="card">
+      <img src="download (2).jpg " alt="Women">
+      <div class="overlay"><h2>Women</h2><p>Spring 2018</p></div>
+    </div>
+    <div class="card">
+      <img src="download (3).jpg " alt="Men">
+      <div class="overlay"><h2>Men</h2><p>Spring 2018</p></div>
+    </div>
+    <div class="card">
+      <img src=" download.jpg" alt="Accessories">
+      <div class="overlay"><h2>Accessories</h2><p>New Trend</p></div>
+    </div>
+  </section>
+
+  <!-- Product Overview -->
+  <section class="products">
+    <h2 class="section-title">PRODUCT OVERVIEW</h2>
+
+    <div class="product-bar">
+      <div class="tabs">
+        <a href="#" class="active">All Products</a>
+        <a href="#">Women</a>
+        <a href="#">Men</a>
+        <a href="#">Bag</a>
+        <a href="#">Shoes</a>
+        <a href="#">Watches</a>
+      </div>
+      <div class="filter-search">
+        <button class="filter"><i class="fas fa-filter"></i> Filter</button>
+        <button class="search"><i class="fas fa-search"></i> Search</button>
+      </div>
+    </div>
+
+    <div class="product-grid">
+      <!-- Row 1 -->
+      <article class="product-card">
+        <div class="thumb">
+          <img src="image.png " alt="Esprit Ruffle Shirt">
+          <button class="wish"><i class="far fa-heart"></i></button>
+        </div>
+        <h3>Esprit Ruffle Shirt</h3>
+        <div class="price">$16.64</div>
+      </article>
+
+      <article class="product-card">
+        <div class="thumb">
+          <img src="images (1).jpg " alt="Herschel supply">
+          <button class="wish"><i class="far fa-heart"></i></button>
+        </div>
+        <h3>Herschel supply</h3>
+        <div class="price">$35.31</div>
+      </article>
+
+      <article class="product-card">
+        <div class="thumb">
+          <img src="images (2).jpg " alt="Only Check Trouser">
+          <button class="wish"><i class="far fa-heart"></i></button>
+        </div>
+        <h3>Only Check Trouser</h3>
+        <div class="price">$25.50</div>
+      </article>
+
+      <article class="product-card">
+        <div class="thumb">
+          <img src="images (3).jpg " alt="Classic Trench Coat">
+          <button class="wish"><i class="far fa-heart"></i></button>
+        </div>
+        <h3>Classic Trench Coat</h3>
+        <div class="price">$75.00</div>
+      </article>
+
+      <!-- Row 2 -->
+      <article class="product-card">
+        <div class="thumb">
+          <img src=" images (4).jpg" alt="Front Pocket Jumper">
+          <button class="wish"><i class="far fa-heart"></i></button>
+        </div>
+        <h3>Front Pocket Jumper</h3>
+        <div class="price">$34.75</div>
+      </article>
+
+      <article class="product-card">
+        <div class="thumb">
+          <img src="images (5).jpg " alt="Vintage Inspired Classic">
+          <button class="wish"><i class="far fa-heart"></i></button>
+        </div>
+        <h3>Vintage Inspired Classic</h3>
+        <div class="price">$93.20</div>
+      </article>
+
+      <article class="product-card">
+        <div class="thumb">
+          <img src="images.jpg " alt="Shirt in Stretch Cotton">
+          <button class="wish"><i class="far fa-heart"></i></button>
+        </div>
+        <h3>Shirt in Stretch Cotton</h3>
+        <div class="price">$52.66</div>
+      </article>
+
+      <article class="product-card">
+        <div class="thumb">
+          <img src=" images (6).jpg" alt="Pieces Metallic Printed">
+          <button class="wish"><i class="far fa-heart"></i></button>
+        </div>
+        <h3>Pieces Metallic Printed</h3>
+        <div class="price">$18.96</div>
+      </article>
+
+      <!-- Row 3 -->
+      <article class="product-card">
+        <div class="thumb">
+          <img src="images (7).jpg " alt="Converse All Star Hi Plimsolls">
+          <button class="wish"><i class="far fa-heart"></i></button>
+        </div>
+        <h3>Converse All Star Hi Plimsolls</h3>
+        <div class="price">$75.00</div>
+      </article>
+
+      <article class="product-card">
+        <div class="thumb">
+          <img src="images (8).jpg " alt="Femme T-Shirt In Stripe">
+          <button class="wish"><i class="far fa-heart"></i></button>
+        </div>
+        <h3>Femme T-Shirt In Stripe</h3>
+        <div class="price">$25.85</div>
+      </article>
+
+      <article class="product-card">
+        <div class="thumb">
+          <img src="images (9).jpg " alt="Herschel supply">
+          <button class="wish"><i class="far fa-heart"></i></button>
+        </div>
+        <h3>Herschel supply</h3>
+        <div class="price">$63.16</div>
+      </article>
+
+      <article class="product-card">
+        <div class="thumb">
+          <img src=" images (10).jpg" alt="Herschel supply belt">
+          <button class="wish"><i class="far fa-heart"></i></button>
+        </div>
+        <h3>Herschel supply</h3>
+        <div class="price">$63.15</div>
+      </article>
+    </div>
+  </section>
+ 
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h4>CATEGORIES</h4>
+      <ul>
+        <li><a href="#">Women</a></li>
+        <li><a href="#">Men</a></li>
+        <li><a href="#">Shoes</a></li>
+        <li><a href="#">Watches</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>HELP</h4>
+      <ul>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>GET IN TOUCH</h4>
+      <p>
+        Any questions? Let us know in store at 8th floor, 379 Hudson St, New York, NY 10018 or call us on (+1) 96 716 6879
+      </p>
+      <div class="social-icons">
+        <a href="#"><i class="fa fa-facebook"></i></a>
+        <a href="#"><i class="fa fa-instagram"></i></a>
+        <a href="#"><i class="fa fa-pinterest"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-section newsletter">
+      <h4>NEWSLETTER</h4>
+      <input type="email" placeholder="email@example.com">
+      <button>SUBSCRIBE</button>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="payment-icons">
+      <img src="https://i.imgur.com/EuBtgYB.png" alt="Payment Methods" />
+    </div>
+    <p>
+      Copyright ©2025 All rights reserved | This template is made with <span style="color: #e25555;">♥</span> by
+      <a href="https://colorlib.com" target="_blank">Colorlib</a>
+    </p>
+  </div>
+</footer>
+
+  <script>
+    // demo actions
+    document.querySelectorAll(".filter, .search").forEach(btn=>{
+      btn.addEventListener("click", ()=> alert("This feature will be available soon!"));
+    });
+
+    // toggle wishlist heart fill
+    document.querySelectorAll(".wish").forEach(btn=>{
+      btn.addEventListener("click", e=>{
+        const i = btn.querySelector("i");
+        i.classList.toggle("far");
+        i.classList.toggle("fas");
+      });
+    });
+  </script>
+</body>
+</html>
+
